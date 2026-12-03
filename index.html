@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -56,7 +57,6 @@
     .map-progress { color: #987878; font-size: 13px; margin-bottom: 13px; font-weight: 700; }
     .progress-track { height: 7px; background: #f6eaea; border-radius: 99px; overflow: hidden; margin: 0 5px 15px; }
     .progress-fill { height: 100%; width: 0; background: #c58b8b; transition: width .2s; }
-    .map-frame { position: relative; width: 100%; line-height: 0; overflow: hidden; border-radius: 8px; background: #fff; }
     .map-frame { position: relative; width: 100%; overflow: hidden; border-radius: 8px; background: #fff; padding: 4px; }
     #japanMapSvg { display: block; width: 100%; height: auto; max-height: 65vh; }
     #japanMapSvg .prefecture { cursor: pointer; outline: none; }
@@ -154,6 +154,7 @@
       ["寝付", "ねつく", "오랜 병을 앓다"], ["お中元", "おちゅうげん", "오추겐"], ["お歳暮", "おせいぼ", "오세이보"],
       ["先生", "せんせい", "선생님"], ["失礼", "しつれい", "실례"]
     ];
+
     // 5과
     const lesson5Words = [
       ["部活", "ぶかつ", "동아리 활동"], ["文化祭", "ぶんかさい", "문화제"], ["質問", "しつもん", "질문"],
@@ -161,6 +162,7 @@
       ["年", "ねん", "년 / 학년"], ["組", "くみ", "반"], ["売", "うる", "팔다"], ["お茶", "おちゃ", "차"],
       ["買", "かう", "사다"], ["焼", "やき", "구이, 구운 것"]
     ];
+
     // 6과
     const lesson6Words = [
       ["年神様", "としがみさま", "새해의 신"], ["お正月", "おしょうがつ", "정월, 설날"], ["お年玉", "おとしだま", "세뱃돈"],
@@ -172,46 +174,177 @@
       ["次", "つぎ", "다음"], ["大会", "たいかい", "대회"], ["今年", "ことし", "올해"], ["家族", "かぞく", "가족"],
       ["山梨県", "やまなしけん", "야마나시현"]
     ];
-    // 7과, 8과, 기타 한자
-    const lesson7Words = [], lesson8Words = [], otherWords = [];
-    const lessons = { "4과": lesson4Words, "5과": lesson5Words, "6과": lesson6Words, "7과": lesson7Words, "8과": lesson8Words, "기타 한자": otherWords };
-    const allWords = [...lesson4Words, ...lesson5Words, ...lesson6Words, ...lesson7Words, ...lesson8Words, ...otherWords];
+
+    // 7과
+    const lesson7Words = [
+      ["神道", "しんとう", "신토"],
+      ["神社", "じんじゃ", "신사"],
+      ["山車", "だし", "다시(축제 수레)"],
+      ["花火大会", "はなびたいかい", "불꽃놀이"],
+      ["絵馬", "えま", "에마"],
+      ["吉凶", "", "길흉"],
+      ["酉の市", "とりのいち", "도리노이치"],
+      ["大鳥", "おおとりじんじゃ", "오토리 신사"],
+      ["勝", "かつ", "이기다"],
+      ["結婚", "けっこん", "결혼"],
+      ["最近", "さいきん", "최근"],
+      ["寒", "さむい", "춥다"],
+      ["夏", "なつ", "여름"],
+      ["休み", "やすみ", "휴일, 쉼"],
+      ["楽", "たのしい", "즐겁다"],
+      ["特", "とくに", "특히"],
+      ["金魚すくい", "きんぎょすくい", "금붕어 건지기"],
+      ["物", "もの", "물건"]
+    ];
+
+    // 8과
+    const lesson8Words = [
+      ["東京", "とうきょう", "도쿄"],
+      ["浅草寺", "せんそうじ", "센소지"],
+      ["雷門", "かみなりもん", "가미나리몬"],
+      ["仲見世", "なかみせ", "나카미세"],
+      ["大阪", "おおさか", "오사카"],
+      ["大阪城", "おおさかじょう", "오사카성"],
+      ["京都", "きょうと", "교토"],
+      ["金閣寺", "きんかくじ", "금각사"],
+      ["清水寺", "きよみずでら", "기요미즈데라"],
+      ["北海道", "ほっかいどう", "홋카이도"],
+      ["九州", "きゅうしゅう", "규슈"],
+      ["美ら海", "ちゅらうみ", "추라우미"],
+      ["沖縄", "おきなわ", "오키나와"],
+      ["落", "おちる", "떨어지다"],
+      ["水", "みず", "물"],
+      ["少々", "しょうしょう", "조금"],
+      ["駅", "えき", "역"],
+      ["写真", "しゃしん", "사진"],
+      ["韓国", "かんこく", "한국"],
+      ["言", "いう", "말하다"],
+      ["度", "ど", "번, 도"],
+      ["法隆寺", "ほうりゅうじ", "호류지"],
+      ["姫路城", "ひめじじょう", "히메지성"],
+      ["厳島神社", "いつくしまじんじゃ", "이쓰쿠시마 신사"]
+    ];
+
+    
+const otherWords = [
+  ["祖父", "そふ", "할아버지"],
+  ["祖母", "そぼ", "할머니"],
+  ["父", "ちち / おとうさん", "아버지"],
+  ["母", "はは / おかあさん", "어머니"],
+  ["兄", "あに / おにいさん", "오빠, 형"],
+  ["姉", "あね / おねえさん", "언니, 누나"],
+  ["妹", "いもうと / いもうとさん", "여동생"],
+  ["弟", "おとうと / おとうとさん", "남동생"],
+  ["家族", "かぞく", "가족"],
+  ["両親", "りょうしん", "부모님"],
+  ["兄弟", "きょうだい", "형제자매"],
+  ["歳", "さい", "살"],
+  ["学生", "がくせい", "학생"],
+  ["小学生", "しょうがくせい", "초등학생"],
+  ["中学生", "ちゅうがくせい", "중학생"],
+  ["高校生", "こうこうせい", "고등학생"],
+  ["大学生", "だいがくせい", "대학생"],
+  ["昨日", "きのう", "어제"],
+  ["今日", "きょう", "오늘"],
+  ["明日", "あした", "내일"],
+  ["去年", "きょねん", "작년"],
+  ["昨年", "さくねん", "작년"],
+  ["週", "しゅう", "주"],
+  ["月", "げつ / がつ", "월, 달"],
+  ["曜日", "ようび", "요일"],
+  ["試験", "しけん", "시험"],
+  ["歌", "うた", "노래"],
+  ["車", "くるま", "자동차"],
+  ["天気", "てんき", "날씨"],
+  ["公園", "こうえん", "공원"],
+  ["暇", "ひまだ", "한가하다"],
+  ["試合", "しあい", "시합"],
+  ["雨", "あめ", "비"],
+  ["時間", "じかん", "시간"],
+  ["映画", "えいが", "영화"],
+  ["学校", "がっこう", "학교"],
+  ["友だち", "ともだち", "친구"],
+  ["思", "おもい", "생각, 마음"],
+  ["毎日", "まいにち", "매일"],
+  ["勉強", "べんきょう", "공부"],
+  ["海", "うみ", "바다"],
+  ["料理", "りょうり", "요리"],
+  ["服", "ふく", "옷"],
+  ["自分", "じぶんで", "스스로"]
+];
+
+
+    const lessons = {
+      "4과": lesson4Words,
+      "5과": lesson5Words,
+      "6과": lesson6Words,
+      "7과": lesson7Words,
+      "8과": lesson8Words,
+      "기타 한자": otherWords
+    };
+
+    const allWords = [
+      ...lesson4Words, ...lesson5Words, ...lesson6Words,
+      ...lesson7Words, ...lesson8Words, ...otherWords
+    ];
+
     let currentWords = [], shuffledWords = [], currentIndex = 0, isFlipped = false;
 
     function shuffle(array) {
       const result = [...array];
-      for (let i = result.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [result[i], result[j]] = [result[j], result[i]]; }
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
       return result;
     }
+
     function startLesson(name) {
       currentWords = name === "전체 연습" ? allWords : lessons[name];
-      if (currentWords.length === 0) { alert("아직 등록된 단어가 없어요!"); return; }
-      shuffledWords = shuffle(currentWords); currentIndex = 0; isFlipped = false;
+      if (currentWords.length === 0) {
+        alert("아직 등록된 단어가 없어요!");
+        return;
+      }
+      shuffledWords = shuffle(currentWords);
+      currentIndex = 0;
+      isFlipped = false;
       document.getElementById("menu").style.display = "none";
       document.querySelector(".extra-link").style.display = "none";
       document.getElementById("study").style.display = "block";
       showCard();
     }
+
     function showCard() {
       const word = shuffledWords[currentIndex];
-      document.getElementById("cardContent").innerHTML = `<div class="front">${word[0]}</div>`;
+      document.getElementById("cardContent").innerHTML =
+        `<div class="front">${word[0]}</div>`;
       document.getElementById("card").onclick = flipCard;
       isFlipped = false;
     }
+
     function flipCard() {
       if (currentWords.length === 0) return;
+
       if (!isFlipped) {
         const word = shuffledWords[currentIndex];
-        document.getElementById("cardContent").innerHTML = `<div class="reading">${word[1]}</div><div class="meaning">${word[2]}</div>`;
+        const reading = word[1]
+          ? `<div class="reading">${word[1]}</div>`
+          : "";
+
+        document.getElementById("cardContent").innerHTML =
+          `${reading}<div class="meaning">${word[2]}</div>`;
         isFlipped = true;
       } else {
         currentIndex++;
-        if (currentIndex >= shuffledWords.length) { shuffledWords = shuffle(currentWords); currentIndex = 0; }
+        if (currentIndex >= shuffledWords.length) {
+          shuffledWords = shuffle(currentWords);
+          currentIndex = 0;
+        }
         showCard();
       }
     }
 
-    // 학습지에 실린 22개 지역. 지도 SVG의 도도부현 코드(JIS X 0401)와 연결
+    // 일본 지도 퀴즈
     const regions = [
       [1,"ほっかいどう","홋카이도","01"],[2,"あおもり","아오모리","02"],[3,"みやぎ","미야기","04"],
       [4,"とうきょう","도쿄","13"],[5,"ちば","치바","12"],[6,"かながわ","가나가와","14"],
@@ -222,6 +355,7 @@
       [19,"ながさき","나가사키","42"],[20,"くまもと","구마모토","43"],[21,"かごしま","가고시마","46"],
       [22,"おきなわ","오키나와","47"]
     ];
+
     let mapQuestions = [], mapIndex = 0, mapCorrect = 0, mapLocked = false, mapLoaded = false;
 
     async function loadJapanMap() {
@@ -232,6 +366,7 @@
         "https://raw.githubusercontent.com/geolonia/japanese-prefectures/master/map-full.svg"
       ];
       let svgText = null;
+
       for (const url of sources) {
         try {
           const response = await fetch(url);
@@ -239,86 +374,122 @@
           svgText = await response.text();
           if (svgText.includes("<svg")) break;
           svgText = null;
-        } catch (error) { /* 다음 공개 미러 시도 */ }
+        } catch (error) {}
       }
+
       if (!svgText) {
-        document.getElementById("mapLoading").innerHTML = "지도를 불러오지 못했어요.<br>인터넷 연결을 확인한 뒤 다시 메뉴에서 들어와 주세요.";
+        document.getElementById("mapLoading").innerHTML =
+          "지도를 불러오지 못했어요.<br>인터넷 연결을 확인한 뒤 다시 메뉴에서 들어와 주세요.";
         return;
       }
+
       const parsed = new DOMParser().parseFromString(svgText, "image/svg+xml");
       const svg = parsed.documentElement;
+
       if (svg.querySelector("parsererror")) {
         document.getElementById("mapLoading").textContent = "지도 파일을 읽지 못했어요.";
         return;
       }
+
       svg.removeAttribute("width");
       svg.removeAttribute("height");
       svg.setAttribute("id", "japanMapSvg");
       svg.setAttribute("role", "group");
       svg.setAttribute("aria-label", "일본 도도부현 지도");
-      // SVG 내부의 텍스트 라벨을 제거해 퀴즈 정답이 미리 보이지 않게 함
+
       svg.querySelectorAll("text, .label, .prefecture-label").forEach(el => el.remove());
+
       const prefectures = svg.querySelectorAll(".prefecture[data-code]");
       if (!prefectures.length) {
         document.getElementById("mapLoading").textContent = "지도 경계 데이터를 찾지 못했어요.";
         return;
       }
+
       const codeToQuestion = new Map(regions.map(region => [region[3], region[0]]));
+
       prefectures.forEach(pref => {
         const code = String(pref.dataset.code || pref.getAttribute("data-code")).padStart(2, "0");
         const questionId = codeToQuestion.get(code);
+
         if (!questionId) {
           pref.style.pointerEvents = "none";
           pref.style.cursor = "default";
           return;
         }
+
         pref.classList.add("map-prefecture");
         pref.setAttribute("tabindex", "0");
         pref.setAttribute("role", "button");
+
         const region = regions.find(r => r[0] === questionId);
         pref.setAttribute("aria-label", region[2] + " 선택");
+
         pref.addEventListener("click", () => chooseRegion(questionId));
         pref.addEventListener("keydown", event => {
-          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); chooseRegion(questionId); }
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            chooseRegion(questionId);
+          }
         });
       });
-      // 텍스트 라벨이 제거된 뒤 지도 자체의 클릭 영역만 남긴다.
+
       frame.innerHTML = "";
       frame.appendChild(svg);
       mapLoaded = true;
     }
 
     function startMapQuiz() {
-      mapQuestions = shuffle(regions); mapIndex = 0; mapCorrect = 0; mapLocked = false;
+      mapQuestions = shuffle(regions);
+      mapIndex = 0;
+      mapCorrect = 0;
+      mapLocked = false;
+
       document.getElementById("menu").style.display = "none";
       document.querySelector(".extra-link").style.display = "none";
       document.getElementById("study").style.display = "none";
       document.getElementById("mapStudy").style.display = "block";
       document.getElementById("mapQuizContent").hidden = false;
       document.getElementById("mapResult").hidden = true;
+
       loadJapanMap().then(() => showMapQuestion());
     }
+
     function showMapQuestion() {
       const item = mapQuestions[mapIndex];
       document.getElementById("mapQuestion").textContent = item[1];
-      document.getElementById("mapProgress").textContent = `문제 ${mapIndex + 1} / ${mapQuestions.length} · 정답 ${mapCorrect}개`;
-      document.getElementById("mapProgressFill").style.width = `${mapIndex / mapQuestions.length * 100}%`;
-      document.getElementById("mapFeedback").textContent = "지도의 해당 지역을 클릭! 확대 가능합니다.";
+      document.getElementById("mapProgress").textContent =
+        `문제 ${mapIndex + 1} / ${mapQuestions.length} · 정답 ${mapCorrect}개`;
+      document.getElementById("mapProgressFill").style.width =
+        `${mapIndex / mapQuestions.length * 100}%`;
+
+      document.getElementById("mapFeedback").textContent =
+        "지도의 해당 지역을 클릭! 확대 가능합니다.";
       document.getElementById("mapFeedback").className = "map-feedback";
       document.getElementById("mapNext").disabled = true;
       document.getElementById("mapNext").textContent = "다음 문제";
-      document.querySelectorAll("#japanMapSvg .prefecture").forEach(el => el.classList.remove("correct", "wrong"));
+
+      document.querySelectorAll("#japanMapSvg .prefecture")
+        .forEach(el => el.classList.remove("correct", "wrong"));
+
       mapLocked = false;
     }
+
     function chooseRegion(id) {
       if (mapLocked) return;
       mapLocked = true;
+
       const answer = mapQuestions[mapIndex];
       const feedback = document.getElementById("mapFeedback");
       const next = document.getElementById("mapNext");
       const selected = regions.find(r => r[0] === id);
-      const selectedPath = document.querySelector(`#japanMapSvg .prefecture[data-code="${selected[3]}"]`);
-      const answerPath = document.querySelector(`#japanMapSvg .prefecture[data-code="${answer[3]}"]`);
+
+      const selectedPath = document.querySelector(
+        `#japanMapSvg .prefecture[data-code="${selected[3]}"]`
+      );
+      const answerPath = document.querySelector(
+        `#japanMapSvg .prefecture[data-code="${answer[3]}"]`
+      );
+
       if (id === answer[0]) {
         mapCorrect++;
         selectedPath?.classList.add("correct");
@@ -330,28 +501,44 @@
         feedback.textContent = `오답! 정답은 ${answer[2]} (${answer[1]})입니다.`;
         feedback.className = "map-feedback bad";
       }
-      document.getElementById("mapProgress").textContent = `문제 ${mapIndex + 1} / ${mapQuestions.length} · 정답 ${mapCorrect}개`;
+
+      document.getElementById("mapProgress").textContent =
+        `문제 ${mapIndex + 1} / ${mapQuestions.length} · 정답 ${mapCorrect}개`;
+
       next.disabled = false;
       next.textContent = mapIndex === mapQuestions.length - 1 ? "결과 보기" : "다음 문제";
     }
+
     function nextMapQuestion() {
       if (!mapLocked) return;
       mapIndex++;
-      if (mapIndex >= mapQuestions.length) { showMapResult(); return; }
+
+      if (mapIndex >= mapQuestions.length) {
+        showMapResult();
+        return;
+      }
       showMapQuestion();
     }
+
     function showMapResult() {
       document.getElementById("mapQuizContent").hidden = true;
       document.getElementById("mapResult").hidden = false;
-      document.getElementById("mapFinalScore").textContent = `${mapCorrect} / ${regions.length}`;
-      document.getElementById("mapFinalText").textContent = `22개 지역 중 ${mapCorrect}개를 맞혔어요... 파이팅!`;
+      document.getElementById("mapFinalScore").textContent =
+        `${mapCorrect} / ${regions.length}`;
+      document.getElementById("mapFinalText").textContent =
+        `22개 지역 중 ${mapCorrect}개를 맞혔어요... 파이팅!`;
     }
+
     function goMenu() {
       document.getElementById("study").style.display = "none";
       document.getElementById("mapStudy").style.display = "none";
       document.getElementById("menu").style.display = "grid";
       document.querySelector(".extra-link").style.display = "block";
-      currentWords = []; shuffledWords = []; currentIndex = 0; isFlipped = false;
+
+      currentWords = [];
+      shuffledWords = [];
+      currentIndex = 0;
+      isFlipped = false;
     }
   </script>
 </body>
